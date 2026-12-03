@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Logística Reversa — ATT RETEC e Bio Gesso</title>
+	<meta name="description" content="Unidades de entrega e recebimento de materiais de Logística Reversa da RETEC em Osasco e Bio Gesso em Embu das Artes. Confira horários, valores e rotas.">
+	<link rel="canonical" href="https://www.retecsp.com.br/att.html">
+
+	<!-- Favicon -->
+	<link rel="icon" href="/img/favicon-32x32.png" sizes="32x32" type="image/png">
+	<link rel="shortcut icon" href="/favicon.ico">
+
+	<!-- Fonts -->
+	<link rel="preload" href="tiff/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="tiff/Roboto-Bold.woff2" as="font" type="font/woff2" crossorigin>
+	<!-- Font Awesome async -->
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+	<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/solid.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+	<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/solid.min.css"></noscript>
+
+	<link rel="stylesheet" href="style-main.min.css?v=2">
+	<style>
+	@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:swap;src:url('tiff/Roboto-Regular.woff2') format('woff2');}
+	@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:swap;src:url('tiff/Roboto-Bold.woff2') format('woff2');}
+	:root{
+		--primary-blue:#003352;
+		--secondary-blue:#00263d;
+		--accent-green:#22ac65;
+		--biogesso-green-dark:#1f6e3d;
+		--biogesso-green-mid:#2e8b52;
+		--biogesso-green-soft:#eaf6ef;
+		--light-gray:#f8f9fa;
+		--dark-gray:#2c3e50;
+		--white:#fff;
+		--section-padding:60px 5%
+	}
+	*{margin:0;padding:0;box-sizing:border-box}
+	.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+	html{scroll-behavior:smooth;scroll-padding-top:90px}
+	body{font-family:'Roboto',Verdana,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark-gray);line-height:1.6;overflow-x:hidden;background:var(--light-gray)}
+	.container{max-width:1200px;margin:0 auto;padding:0 5%}
+	a{text-decoration:none;color:inherit}
+
+	/* === HEADER SEM MENU (LOGOS MAIORES E SEPARADOS) === */
+	header{background:#fff;position:sticky;top:0;z-index:1001;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+	.header-container{display:flex;justify-content:center;align-items:center;padding:20px 0}
+	.logo-link{display:inline-flex;justify-content:center;align-items:center;gap:48px;flex-wrap:wrap;text-decoration:none}
+	.logo-link img{height:68px;width:auto;display:block;object-fit:contain;}
+	@media(max-width:600px){
+		.logo-link{gap:24px;}
+		.logo-link img{height:54px;}
+	}
+
+	/* === HERO LOGÍSTICA REVERSA === */
+	.att-hero{background:var(--primary-blue);padding:48px 5% 44px;position:relative;overflow:hidden;text-align:center;}
+	.att-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(214,176,48,.08) 0%,transparent 65%);pointer-events:none;}
+	.att-hero .container{position:relative;z-index:1;}
+	.att-hero h1{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;letter-spacing:-.02em;}
+	.att-hero p{color:rgba(255,255,255,.8);font-size:clamp(.95rem,1.5vw,1.05rem);max-width:640px;margin:0 auto;line-height:1.7;}
+
+	/* === GRID DE UNIDADES === */
+	.att-section{padding:52px 0 68px;}
+	.att-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;align-items:stretch;}
+	@media(max-width:900px){.att-grid{grid-template-columns:1fr;gap:28px;}.att-section{padding:36px 0 52px;}}
+
+	/* === CARD DE UNIDADE === */
+	.unidade-card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,51,82,.10);border:1px solid rgba(0,51,82,.08);overflow:hidden;display:flex;flex-direction:column;}
+	.unidade-header{background:var(--primary-blue);padding:24px 28px;color:#fff;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+	.unidade-header.unidade-biogesso{background:var(--biogesso-green-dark);border-bottom:3px solid var(--biogesso-green-mid);}
+	.unidade-header.unidade-retec{border-bottom:3px solid #d6b030;}
+	.unidade-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 10px;border-radius:20px;margin-bottom:0;}
+	.tag-osasco{background:rgba(214,176,48,.18);color:#d6b030;}
+	.tag-embu{background:rgba(255,255,255,.16);color:#d8f5e3;}
+	.unidade-header h2,.unidade-titulo-com-icone{display:flex;align-items:center;gap:12px;font-size:1.4rem;font-weight:800;color:#fff;line-height:1;margin:0;}
+
+	.unidade-body{padding:26px 28px;display:flex;flex-direction:column;gap:22px;flex:1;}
+	@media(max-width:600px){.unidade-header,.unidade-body{padding:20px 18px;}}
+
+	/* === ENDEREÇO E LINK MAPA === */
+	.endereco-box{background:#f4f7fa;border:1px solid #dce3ea;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+	.endereco-texto{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--dark-gray);font-weight:600;line-height:1.5;}
+	.endereco-texto svg{flex-shrink:0;margin-top:3px;}
+	.btn-mapa{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:700;color:var(--primary-blue);text-decoration:none;align-self:flex-start;padding:5px 10px;border-radius:6px;background:#fff;border:1px solid #dce3ea;transition:all .15s;}
+	.btn-mapa:hover{background:var(--primary-blue);color:#fff;border-color:var(--primary-blue);}
+
+	/* === TABELAS === */
+	.tabela-bloco h3{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--primary-blue);margin-bottom:10px;}
+	.att-table{width:100%;border-collapse:collapse;border:1px solid #dce3ea;border-radius:10px;overflow:hidden;font-size:.9rem;}
+	.att-table thead th{background:var(--primary-blue);color:#fff;font-weight:700;text-align:left;padding:11px 14px;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;}
+	.att-table thead th:last-child{text-align:right;}
+	.att-table tbody tr{border-bottom:1px solid #e6ecf2;transition:background .15s;}
+	.att-table tbody tr:last-child{border-bottom:none;}
+	.att-table tbody tr:nth-child(even){background:#f8fafc;}
+	.att-table tbody td{padding:11px 14px;color:var(--dark-gray);font-weight:500;}
+	.att-table tbody td:last-child{text-align:right;font-weight:700;white-space:nowrap;}
+	.valor-ativo{color:#1a7a46;background:#e8f5e9;padding:3px 10px;border-radius:20px;font-size:.84rem;display:inline-block;}
+	.valor-indisponivel{color:#b42318;background:#fef3f2;padding:3px 10px;border-radius:20px;font-size:.82rem;display:inline-block;}
+	.horario-badge{color:var(--primary-blue);font-weight:700;}
+
+	/* === TEMA VERDE (2 TONS) PARA TABELAS BIOGESSO === */
+	.tabela-bloco-biogesso h3{color:var(--biogesso-green-dark);}
+	.att-table-biogesso{border-color:#c6e2d0;}
+	.att-table-biogesso thead th{background:var(--biogesso-green-dark);color:#fff;}
+	.att-table-biogesso tbody tr{border-bottom-color:#d8ece0;}
+	.att-table-biogesso tbody tr:nth-child(odd){background:#fff;}
+	.att-table-biogesso tbody tr:nth-child(even){background:var(--biogesso-green-soft);}
+	.att-table-biogesso .valor-ativo{color:var(--biogesso-green-dark);background:#d5eedf;}
+	.att-table-biogesso .horario-badge{color:var(--biogesso-green-mid);font-weight:800;}
+
+	/* === BOTÕES DE CONTATO === */
+	.unidade-acoes{margin-top:auto;padding-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+	@media(max-width:480px){.unidade-acoes{grid-template-columns:1fr;}}
+	.btn-unidade{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:10px;font-size:.88rem;font-weight:700;text-decoration:none;transition:opacity .15s,transform .15s;text-align:center;}
+	.btn-unidade:hover{opacity:.9;transform:translateY(-1px);}
+	.btn-unidade-wa{background:var(--accent-green);color:#fff;}
+	.btn-unidade-tel{background:var(--primary-blue);color:#fff;}
+
+	/* === ÍCONE DOS LOGOS === */
+	.unidade-header .icone-logo-retec,
+	.unidade-header .icone-logo-biogesso{
+		display:inline-block;
+		width:30px;
+		height:30px;
+		flex-shrink:0;
+		background-color:#fff;
+		border-radius:7px;
+		border:1px solid #dce3ea;
+		background-repeat:no-repeat;
+		background-size:auto 22px;
+		background-position:3px center;
+	}
+	.unidade-header .icone-logo-retec{
+		background-image:url('img/LOGO-Retecsp-Azul.webp');
+	}
+	.unidade-header .icone-logo-biogesso{
+		background-image:url('https://static.wixstatic.com/media/ae4744_4cb40793bacb4f5e8c92037a3279e7d3~mv2.png/v1/fill/w_169,h_51,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo_biogesso_horizontal_site1.png');
+	}
+	</style>
+
+	<!-- Inicializa dataLayer -->
+	<script>window.dataLayer = window.dataLayer || [];</script>
+
+	<!-- GTM deferido -->
+	<script>
+		function loadGTM() {
+			if (window._gtmLoaded) return;
+			window._gtmLoaded = true;
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+			new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-MRNG2HFG');
+		}
+		['scroll','click','keydown','touchstart'].forEach(function(evt) {
+			window.addEventListener(evt, loadGTM, {once: true, passive: true});
+		});
+		setTimeout(loadGTM, 5000);
+	</script>
+</head>
+
+<body>
+<!-- GTM noscript -->
+<noscript>
+	<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRNG2HFG"
+	        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+
+<!-- ============ HEADER (APENAS LOGOS, SEM MENU) ============ -->
+<header>
+	<div class="container header-container">
+		<a href="att.html" class="logo-link" aria-label="RETEC e Bio Gesso Logística Reversa">
+			<img src="img/LOGO-Retecsp-Azul.webp" alt="Logo RETEC" width="655" height="185">
+			<img src="https://static.wixstatic.com/media/ae4744_4cb40793bacb4f5e8c92037a3279e7d3~mv2.png/v1/fill/w_169,h_51,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo_biogesso_horizontal_site1.png" alt="Logo Bio Gesso" width="169" height="51">
+		</a>
+	</div>
+</header>
+
+<!-- ============ TÍTULO PRINCIPAL ============ -->
+<div class="att-hero">
+	<div class="container">
+		<h1>Descarte seu residuo em nossas unidades</h1>
+		<p>Logística Reversa</p>
+	</div>
+</div>
+
+<!-- ============ UNIDADES DE ENTREGA ============ -->
+<section class="att-section">
+	<div class="container">
+		<div class="att-grid">
+
+			<!-- BLOCO 1: UNIDADE 1 - ATT RETEC (OSASCO) -->
+			<article class="unidade-card">
+				<div class="unidade-header unidade-retec">
+					<span class="unidade-tag tag-osasco">Unidade Osasco</span>
+					<h2 class="unidade-titulo-com-icone">
+						<span class="icone-logo-retec" aria-hidden="true"></span>
+						ATT Retec
+					</h2>
+				</div>
+
+				<div class="unidade-body">
+					<!-- Endereço e Mapa -->
+					<div class="endereco-box">
+						<div class="endereco-texto">
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 384 512" fill="#003352" aria-hidden="true"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>
+							<span>Av. das Nações Unidas, 99 - Bonfim, Osasco - SP, CEP 06233-200</span>
+						</div>
+						<a href="https://www.google.com/maps/search/?api=1&query=Av.+das+Na%C3%A7%C3%B5es+Unidas%2C+99+-+Bonfim%2C+Osasco+-+SP%2C+06233-200" target="_blank" rel="noopener" class="btn-mapa">
+							<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M512 96c0 50.2-59.1 125.1-84.6 155c-3.8 4.4-9.4 6.1-14.5 5H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c53 0 96 43 96 96s-43 96-96 96H139.6c8.7-9.9 19.3-22.6 30-36.8c6.3-8.4 12.8-17.6 19-27.2H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320c-53 0-96-43-96-96s43-96 96-96h39.8c-21-31.5-39.8-67.7-39.8-96c0-53 43-96 96-96s96 43 96 96zM117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8C59.8 473 0 402.5 0 352c0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9c-10.7 14.7-21.7 28-30.8 38.5l-.6 .7zM128 352a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>
+							Abrir rota no Google Maps
+						</a>
+					</div>
+
+					<!-- Tabela 1: Material | Valores -->
+					<div class="tabela-bloco">
+						<h3>Materiais Recebidos e Valores</h3>
+						<table class="att-table">
+							<thead>
+								<tr>
+									<th>Material</th>
+									<th>Valores</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Gesso</td>
+									<td><span class="valor-ativo">R$ 00,00</span></td>
+								</tr>
+								<tr>
+									<td>Madeira</td>
+									<td><span class="valor-ativo">R$ 70,00</span></td>
+								</tr>
+								<tr>
+									<td>Vegetação (Poda)</td>
+									<td><span class="valor-ativo">R$ 70,00</span></td>
+								</tr>
+								<tr>
+									<td>Entulho 100% Limpo (concreto / alvenaria)</td>
+									<td><span class="valor-ativo">R$ 150,00</span></td>
+								</tr>
+								<tr>
+									<td>Terra - rejeito - Mix</td>
+									<td><span class="valor-ativo">R$ 180,00</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<!-- Tabela 2: Dia da Semana | Horário de atendimento -->
+					<div class="tabela-bloco">
+						<h3>Horário de Funcionamento</h3>
+						<table class="att-table">
+							<thead>
+								<tr>
+									<th>Dia da Semana</th>
+									<th>Horário de atendimento</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Todos os dias</td>
+									<td><span class="horario-badge">24h</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<!-- Botões WhatsApp e Telefone -->
+					<div class="unidade-acoes">
+						<a href="https://wa.me/5511992904661?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Log%C3%ADstica%20Reversa%20na%20ATT%20Retec%20Osasco" class="btn-unidade btn-unidade-wa js-generate-lead" id="btn_att_retec_wa" data-cidade="Osasco" data-pagina="att" data-cta-posicao="unidade_osasco_wa" data-cta-texto="WhatsApp ATT Retec" data-canal="whatsapp" target="_blank" rel="noopener">
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512" fill="white" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+							WhatsApp 
+						</a>
+						<a href="tel:+5511992904661" class="btn-unidade btn-unidade-tel js-generate-lead" id="btn_att_retec_tel" data-cidade="Osasco" data-pagina="att" data-cta-posicao="unidade_osasco_tel" data-cta-texto="Ligar ATT Retec" data-canal="telefone">
+							<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 512 512" fill="white" aria-hidden="true"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C10.9 30.5 0 44.2 0 60C0 284.4 183.6 468 408 468c15.8 0 29.5-10.9 33.6-26.3l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L249.7 312c-59.4-29.2-107.5-77.4-136.7-136.7L151 138.3c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>
+							Ligar 
+						</a>
+					</div>
+				</div>
+			</article>
+
+			<!-- BLOCO 2: UNIDADE 2 - BIO GESSO (EMBU DAS ARTES) -->
+			<article class="unidade-card">
+				<div class="unidade-header unidade-biogesso">
+					<span class="unidade-tag tag-embu">Unidade Embu das Artes</span>
+					<h2 class="unidade-titulo-com-icone">
+						<span class="icone-logo-biogesso" aria-hidden="true"></span>
+						Bio Gesso
+					</h2>
+				</div>
+
+				<div class="unidade-body">
+					<!-- Endereço e Mapa -->
+					<div class="endereco-box">
+						<div class="endereco-texto">
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 384 512" fill="#003352" aria-hidden="true"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>
+							<span>Av. João Paulo I, 276 - Jd. Sta. Bárbara, Embu das Artes - SP, CEP 06817-000</span>
+						</div>
+						<a href="https://www.google.com/maps/search/?api=1&query=Av.+Jo%C3%A3o+Paulo+I%2C+276+-+Jd.+Sta.+B%C3%A1rbara%2C+Embu+das+Artes+-+SP%2C+06817-000" target="_blank" rel="noopener" class="btn-mapa">
+							<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M512 96c0 50.2-59.1 125.1-84.6 155c-3.8 4.4-9.4 6.1-14.5 5H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c53 0 96 43 96 96s-43 96-96 96H139.6c8.7-9.9 19.3-22.6 30-36.8c6.3-8.4 12.8-17.6 19-27.2H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320c-53 0-96-43-96-96s43-96 96-96h39.8c-21-31.5-39.8-67.7-39.8-96c0-53 43-96 96-96s96 43 96 96zM117.1 489.1c-3.8 4.3-7.2 8.1-10.1 11.3l-1.8 2-.2-.2c-6 4.6-14.6 4-20-1.8C59.8 473 0 402.5 0 352c0-53 43-96 96-96s96 43 96 96c0 30-21.1 67-43.5 97.9c-10.7 14.7-21.7 28-30.8 38.5l-.6 .7zM128 352a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>
+							Abrir rota no Google Maps
+						</a>
+					</div>
+
+					<!-- Tabela 1: Material | Valores -->
+					<div class="tabela-bloco tabela-bloco-biogesso">
+						<h3>Materiais Recebidos e Valores</h3>
+						<table class="att-table att-table-biogesso">
+							<thead>
+								<tr>
+									<th>Material</th>
+									<th>Valores</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Gesso</td>
+									<td><span class="valor-ativo">R$ 00,00</span></td>
+								</tr>
+								<tr>
+									<td>Madeira</td>
+									<td><span class="valor-ativo">R$ 00,00</span></td>
+								</tr>
+								<tr>
+									<td>Vegetação (Poda)</td>
+									<td><span class="valor-ativo">Em breve</span></td>
+								</tr>
+								<tr>
+									<td>Entulho 100% Limpo (concreto / alvenaria)</td>
+									<td><span class="valor-ativo">Em breve</span></td>
+								</tr>
+								<tr>
+									<td>Terra - rejeito - Mix</td>
+									<td><span class="valor-indisponivel">Não recebemos</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<!-- Tabela 2: Dia da Semana | Horário de atendimento -->
+					<div class="tabela-bloco tabela-bloco-biogesso">
+						<h3>Horário de Funcionamento</h3>
+						<table class="att-table att-table-biogesso">
+							<thead>
+								<tr>
+									<th>Dia da Semana</th>
+									<th>Horário de atendimento</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>Segunda a Sexta</td>
+									<td><span class="horario-badge">7h às 17h</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+					<!-- Botões WhatsApp e Telefone -->
+					<div class="unidade-acoes">
+						<a href="https://wa.me/5511932330116?text=Ol%C3%A1%2C%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Log%C3%ADstica%20Reversa%20na%20Bio%20Gesso%20Embu%20das%20Artes" class="btn-unidade btn-unidade-wa js-generate-lead" id="btn_att_biogesso_wa" data-cidade="Embu das Artes" data-pagina="att" data-cta-posicao="unidade_embu_wa" data-cta-texto="WhatsApp Bio Gesso" data-canal="whatsapp" target="_blank" rel="noopener">
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512" fill="white" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+							WhatsApp 
+						</a>
+						<a href="tel:+5511932330116" class="btn-unidade btn-unidade-tel js-generate-lead" id="btn_att_biogesso_tel" data-cidade="Embu das Artes" data-pagina="att" data-cta-posicao="unidade_embu_tel" data-cta-texto="Ligar Bio Gesso" data-canal="telefone">
+							<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 512 512" fill="white" aria-hidden="true"><path d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C10.9 30.5 0 44.2 0 60C0 284.4 183.6 468 408 468c15.8 0 29.5-10.9 33.6-26.3l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L249.7 312c-59.4-29.2-107.5-77.4-136.7-136.7L151 138.3c13.7-11.2 18.4-30 11.6-46.3l-40-96z"/></svg>
+							Ligar 
+						</a>
+					</div>
+				</div>
+			</article>
+
+		</div>
+	</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+	<div class="container">
+		<div class="footer-grid">
+			<div>
+				<h3 style="color:white; margin-bottom:12px; font-size:1rem;">RETEC</h3>
+				<p>Referência em gestão sustentável na Grande São Paulo. Atendimento humanizado e focado em resultados.</p>
+				<div class="footer-legal-links">
+					<a href="/termos-uso">Termos de Uso</a>
+					<a href="/privacidade">Política de Privacidade</a>
+				</div>
+			</div>
+			<div class="footer-contact">
+				<h4 style="margin-bottom:12px;">Fale Conosco</h4>
+				<p>
+					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512" fill="#d6b030" style="vertical-align:middle; margin-right:6px;"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+					<a href="https://wa.me/5511992904661" style="color:white; text-decoration:none;">(11) 9 9290-4661</a>
+				</p>
+				<p>
+					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 384 512" fill="#d6b030" style="vertical-align:middle; margin-right:6px;"><path d="M0 188.6C0 84.4 86 0 192 0S384 84.4 384 188.6c0 119.3-120.2 262.3-170.4 316.8-11.8 12.8-31.5 12.8-43.3 0-50.2-54.5-170.4-197.5-170.4-316.8zM192 256a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>
+					Av. das Nações Unidas, 99 — Osasco/SP
+				</p>
+			</div>
+			<div>
+				<h4 style="margin-bottom:12px;">Social</h4>
+				<div style="display:flex; flex-direction:row; flex-wrap:wrap; gap:16px; align-items:center;">
+					<a href="#" style="display:flex; align-items:center; gap:8px; color:white; text-decoration:none;">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 448 512" fill="#d6b030"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+						Instagram
+					</a>
+					<a href="#" style="display:flex; align-items:center; gap:8px; color:white; text-decoration:none;">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 448 512" fill="#d6b030"><path d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg>
+						LinkedIn
+					</a>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>© <span id="year"></span> RETEC — Todos os direitos reservados. Destinação 100% Legalizada.</p>
+			<div style="display:flex; align-items:flex-start; justify-content:center; flex-wrap:nowrap; gap:6px; margin-top:8px; font-size:12px; text-align:center;">
+				<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 512 512" fill="#d6b030" style="flex-shrink:0; margin-top:2px;"><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.7 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0z"/></svg>
+				<span style="color:#fff;">Site oficial: <strong style="color:#d6b030;">retecsp.com.br</strong>. Desconfie de cópias e sites falsos. Nunca solicitamos pagamento antecipado por outros canais.</span>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	/* --- ANO NO RODAPÉ --- */
+	const yearEl = document.getElementById('year');
+	if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+	/* --- RASTREAMENTO WHATSAPP / TELEFONE --- */
+	document.querySelectorAll('.js-generate-lead').forEach(function (el) {
+		el.addEventListener('click', function () {
+			loadGTM();
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push({
+				event: 'generate_lead',
+				click_id: this.id || '',
+				click_text: this.innerText.trim(),
+				click_url: this.href || '',
+				click_classes: this.className || '',
+				cidade: this.dataset.cidade || '',
+				pagina: this.dataset.pagina || '',
+				cta_posicao: this.dataset.ctaPosicao || '',
+				cta_texto: this.dataset.ctaTexto || '',
+				canal: this.dataset.canal || 'whatsapp'
+			});
+		});
+	});
+});
+</script>
+</body>
+</html>
